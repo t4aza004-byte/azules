@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />  <title>Para ti ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+  background-color: #0b192c;
+  background-image: url('fondo-rosas.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+
+      font-family: 'Playfair Display', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      color: #0f2942;
+    }
+
+    .marco {
+      position: relative;
+      width: 100%;
+      max-width: 520px; /* Proporción vertical ideal para que el marco de rosas luzca completo */
+      min-height: 680px;
+      /* Aquí cargamos tu imagen como marco y fondo de la carta */
+      background-color: #ffffff;
+      background-image: url('marco-rosas.jpeg');
+      background-size: 100% 100%; /* Ajusta las 4 esquinas del marco exactamente a la tarjeta */
+      background-position: center;
+      background-repeat: no-repeat;
+      border-radius: 20px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      /* Padding amplio para que el texto y los gatitos no tapen las rosas de las esquinas */
+      padding: 85px 55px; 
+    }
+
+    /* Ocultamos los emojis viejos (.lazo y .flores) porque tu imagen ya trae las rosas dibujadas */
+    .lazo, .flores {
+      display: none;
+    }
+    .pantalla { display: none; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
+    .pantalla.activa { display: flex; animation: aparecer 0.4s ease; }
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .gato-img {
+      width: 140px;
+      height: 140px;
+      object-fit: contain;
+    }
+    .emoji-fallback { font-size: 85px; }
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.4rem;
+      color: #0d2b52;
+      font-weight: normal;
+      line-height: 1.1;
+      text-shadow: 0 2px 6px rgba(255, 255, 255, 0.9);
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      color: #163863;
+    }
+
+    p {
+      font-size: 1.15rem;
+      max-width: 480px;
+      line-height: 1.5;
+      color: #1e3a5f;
+    }
+
+    .botones {
+      display: flex;
+      gap: 18px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      background: linear-gradient(180deg, #2563eb 0%, #0f294a 100%);
+      color: #fff;
+      border: none;
+      padding: 12px 34px;
+      border-radius: 25px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(15, 41, 74, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(139, 30, 30, 0.4); }
+    button:active { transform: scale(0.97); }
+    .carta-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 25px 30px;
+      max-width: 620px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(12, 35, 64, 0.12);
+    }
+
+    .carta-box h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: #0d2b52;
+      margin-bottom: 12px;
+    }
+
+    .carta-box p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin-bottom: 12px;
+      max-width: 100%;
+      color: #163863;
+    }
+    @media (max-width: 600px) {
+  body {
+    padding: 0;
+    min-height: 100dvh;
+    align-items: stretch;
+  }
+
+  .marco {
+    max-width: 100%;
+    width: 100vw;
+    min-height: 100dvh;
+    border-radius: 0;
+    padding: 60px 24px;
+    box-shadow: none;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <div class="marco">
+    <div class="lazo">🎀</div>
+    <div class="flores">💐</div>
+
+    <!-- PANTALLA 1: INICIO -->
+    <div id="p1" class="pantalla activa">
+      <img src="gato1.jpeg" class="gato-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <div class="emoji-fallback" style="display:none;">🐱</div>
+      <h1>Hey!</h1>
+      <p>Hice algo para ti,<br>¿quieres verlo?</p>
+      <div class="botones">
+        <button onclick="mostrar('p3')">Sí</button>
+        <button onclick="mostrar('p2')">No</button>
+      </div>
+    </div>
+
+    <!-- PANTALLA 2: SI DICE NO AL INICIO -->
+    <div id="p2" class="pantalla">
+      <img src="gato2.jpeg" class="gato-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <div class="emoji-fallback" style="display:none;">😾</div>
+      <h2>COMO TE ATREVES!</h2>
+      <div class="botones">
+        <button onclick="mostrar('p1')">Volver</button>
+      </div>
+    </div>
+
+    <!-- PANTALLA 3: LA PREGUNTA -->
+    <div id="p3" class="pantalla">
+      <h1>Puedo ser tu<br>Novio?</h1>
+      <div class="botones">
+        <button onclick="mostrar('p5')">Sí</button>
+        <button onclick="mostrar('p4')">NO!</button>
+      </div>
+    </div>
+
+    <!-- PANTALLA 4: SI DICE NO A LA PREGUNTA -->
+    <div id="p4" class="pantalla">
+      <img src="gato3.jpeg" class="gato-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <div class="emoji-fallback" style="display:none;">🙀</div>
+      <h2>Acabas de decir que NO?</h2>
+      <div class="botones">
+        <button onclick="mostrar('p3')">Volver</button>
+      </div>
+    </div>
+
+    <!-- PANTALLA 5: CELEBRACIÓN -->
+    <div id="p5" class="pantalla">
+      <img src="gato4.jpeg" class="gato-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <div class="emoji-fallback" style="display:none;">😻❤️😻</div>
+      <h2>Salud por nuestro AMOR!🥂</h2>
+      <p>Espera! hay más <3</p>
+      <div class="botones">
+        <button onclick="mostrar('p6')">Abrir carta</button>
+      </div>
+    </div>
+
+    <!-- PANTALLA 6: LA CARTA -->
+    <div id="p6" class="pantalla">
+      <div class="carta-box">
+        <h3>My love</h3>
+        <p>Quiero que sepas que lo que siento por ti es sincero. Desde que llegaste a mi vida, has despertado en mí sentimientos que no quiero seguir guardándome. Me gustas mucho, y no solamente por tu forma de ser o lo bonita que eres, sino también por la manera en que me haces sentir cuando hablo contigo o cuando simplemente pienso en ti.</p>
+        <p>La verdad, quiero estar contigo. Quiero tener la oportunidad de conocerte más, compartir momentos a tu lado, hacerte reír y apoyarte cuando las cosas no vayan bien. No pretendo que todo sea perfecto, pero si me das la oportunidad, voy a poner de mi parte para que podamos construir algo bonito juntos.</p>
+        <p>No espero que me respondas lo que quiero escuchar, solo quiero que sepas lo que hay en mi corazón. Porque si hay algo que tengo claro, es que no quiero quedarme con las ganas de intentarlo contigo.</p>
+      </div>
+    </div>
+  </div>
+  <<audio id="musica-fondo" src="musica.mp3" loop preload="auto"></audio>
+
+  <script>
+    let musicaIniciada = false;
+
+    function mostrar(id) {
+      entrarPantallaCompleta();
+      reproducirMusica();
+      document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+      document.getElementById(id).classList.add('activa');
+    }
+
+    function entrarPantallaCompleta() {
+      const elem = document.documentElement;
+      if (!document.fullscreenElement) {
+        if (elem.requestFullscreen) {
+          elem.requestFullscreen().catch(() => {});
+        } else if (elem.webkitRequestFullscreen) {
+          elem.webkitRequestFullscreen();
+        }
+      }
+    }
+
+    function reproducirMusica() {
+      const audio = document.getElementById('musica-fondo');
+      if (!audio || musicaIniciada) return;
+      musicaIniciada = true;
+      audio.play().catch(() => {
+        musicaIniciada = false;
+      });
+    }
+  </script>
+</html>
